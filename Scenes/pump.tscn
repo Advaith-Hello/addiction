@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://btpkepcerrp0u"]
+
+[ext_resource type="Script" uid="uid://c1qwggejwf8aa" path="res://Scripts/Pump/basePump.gd" id="1_rwxd6"]
+[ext_resource type="Texture2D" uid="uid://buevarmf63vkn" path="res://Assets/pump.png" id="2_4rmd7"]
+[ext_resource type="Script" uid="uid://u6b87ytx6x2y" path="res://Scripts/Pump/topPump.gd" id="3_sm8nh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hr88g"]
+size = Vector2(19, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xye8h"]
+atlas = ExtResource("2_4rmd7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hr88g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xye8h")
+}],
+"loop": 1,
+"name": &"base",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2qt3"]
+atlas = ExtResource("2_4rmd7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_colgf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2qt3")
+}],
+"loop": 0,
+"name": &"pump",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_47vgo"]
+radius = 14.0
+
+[node name="Node2D" type="Node2D" unique_id=2031206787]
+
+[node name="Base" type="Area2D" parent="." unique_id=1689857046 node_paths=PackedStringArray("pump") groups=["BasePump"]]
+script = ExtResource("1_rwxd6")
+pump = NodePath("../Pump")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base" unique_id=1962302983]
+scale = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_hr88g")
+
+[node name="Base" type="AnimatedSprite2D" parent="Base" unique_id=969484102]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_hr88g")
+animation = &"base"
+
+[node name="Pump" type="Area2D" parent="." unique_id=294938324 node_paths=PackedStringArray("base") groups=["TopPump"]]
+position = Vector2(0, -72)
+script = ExtResource("3_sm8nh")
+base = NodePath("../Base")
+
+[node name="Pump" type="AnimatedSprite2D" parent="Pump" unique_id=589990491]
+position = Vector2(0, 72)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_colgf")
+animation = &"pump"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pump" unique_id=1864844603]
+shape = SubResource("CircleShape2D_47vgo")
+
+[connection signal="area_shape_entered" from="Base" to="Base" method="_on_area_shape_entered"]
+[connection signal="input_event" from="Pump" to="Pump" method="_on_input_event"]
