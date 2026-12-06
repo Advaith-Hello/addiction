@@ -1,3 +1,12 @@
 [gd_scene format=3 uid="uid://cieiahmurmive"]
 
+[ext_resource type="PackedScene" uid="uid://cx1bbd8m3m407" path="res://Scenes/balloon.tscn" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://btpkepcerrp0u" path="res://Scenes/pump.tscn" id="2_8gbba"]
+
 [node name="Main" type="Node2D" unique_id=1800601431]
+
+[node name="Balloon" parent="." unique_id=486607641 instance=ExtResource("1_bo1nx")]
+position = Vector2(539, 649)
+
+[node name="Pump" parent="." unique_id=2031206787 instance=ExtResource("2_8gbba")]
+position = Vector2(46, 633)
