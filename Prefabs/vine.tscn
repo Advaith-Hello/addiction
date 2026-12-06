@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://mmx7wuw2170y"]
+
+[ext_resource type="Script" uid="uid://3lt18m45mnew" path="res://Scripts/vine.gd" id="1_26pep"]
+[ext_resource type="Texture2D" uid="uid://tj458mbgt23g" path="res://icon.svg" id="1_f2s1g"]
+
+[node name="Vine" type="Node2D" unique_id=2114952161]
+script = ExtResource("1_26pep")
+
+[node name="Left" type="Sprite2D" parent="." unique_id=1509226608]
+modulate = Color(0.23921569, 0.9411765, 0.23921569, 1)
+position = Vector2(-640.00006, 0)
+scale = Vector2(10, 0.25)
+texture = ExtResource("1_f2s1g")
+
+[node name="Right" type="Sprite2D" parent="." unique_id=2108948958]
+modulate = Color(0.23921569, 0.9411765, 0.23921569, 1)
+position = Vector2(640, 0)
+scale = Vector2(10, 0.25)
+texture = ExtResource("1_f2s1g")

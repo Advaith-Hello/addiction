@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://coa5hwwl4jwmg"]
+
+[ext_resource type="Script" uid="uid://d35d0c6j3slhn" path="res://Scripts/vine_spawner.gd" id="1_kpwke"]
+
+[node name="VineSpawner" type="Node2D" unique_id=1133883369]
+script = ExtResource("1_kpwke")

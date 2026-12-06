@@ -1,3 +1,13 @@
 [gd_scene format=3 uid="uid://cieiahmurmive"]
 
+[ext_resource type="PackedScene" uid="uid://coa5hwwl4jwmg" path="res://Prefabs/vine_spawner.tscn" id="1_jjgbg"]
+
 [node name="Main" type="Node2D" unique_id=1800601431]
+
+[node name="VineSpawner" parent="." unique_id=1133883369 instance=ExtResource("1_jjgbg")]
+position = Vector2(-408, -143)
+
+[node name="ParentSpawner" type="Node2D" parent="." unique_id=1295882363]
+unique_name_in_owner = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=424435808]
