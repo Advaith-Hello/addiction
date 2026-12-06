@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cieiahmurmive"]
 
 [ext_resource type="PackedScene" uid="uid://coa5hwwl4jwmg" path="res://Prefabs/vine_spawner.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cx1bbd8m3m407" path="res://Prefabs/balloon.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://btpkepcerrp0u" path="res://Prefabs/pump.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=1800601431]
 
@@ -11,3 +13,8 @@ position = Vector2(-408, -143)
 unique_name_in_owner = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=424435808]
+
+[node name="CharacterBody2D" parent="." unique_id=486607641 instance=ExtResource("2_bo1nx")]
+
+[node name="Node2D" parent="." unique_id=2031206787 instance=ExtResource("3_8gbba")]
+position = Vector2(-469, 210)
