@@ -3,18 +3,50 @@
 [ext_resource type="PackedScene" uid="uid://coa5hwwl4jwmg" path="res://Prefabs/vine_spawner.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://cx1bbd8m3m407" path="res://Prefabs/balloon.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://btpkepcerrp0u" path="res://Prefabs/pump.tscn" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://g4wbnxuw4ake" path="res://Scripts/camera.gd" id="4_jjvhh"]
+
+[sub_resource type="Gradient" id="Gradient_8gbba"]
+offsets = PackedFloat32Array(0, 0.23493975, 0.5060241, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0.11372549, 0.47058824, 1, 0, 0.67058825, 0.92156863, 1, 0.3372549, 1, 0.3764706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jjvhh"]
+gradient = SubResource("Gradient_8gbba")
+fill_to = Vector2(0, 1)
 
 [node name="Main" type="Node2D" unique_id=1800601431]
-
-[node name="VineSpawner" parent="." unique_id=1133883369 instance=ExtResource("1_jjgbg")]
-position = Vector2(-408, -143)
 
 [node name="ParentSpawner" type="Node2D" parent="." unique_id=1295882363]
 unique_name_in_owner = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=424435808]
-
 [node name="CharacterBody2D" parent="." unique_id=486607641 instance=ExtResource("2_bo1nx")]
 
-[node name="Node2D" parent="." unique_id=2031206787 instance=ExtResource("3_8gbba")]
-position = Vector2(-469, 210)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1946276494]
+z_index = -4096
+offset_left = -750.0
+offset_top = -66859.0
+offset_right = 750.0
+offset_bottom = 1000.0
+texture = SubResource("GradientTexture2D_jjvhh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=584574460]
+
+[node name="Pump" parent="CanvasLayer" unique_id=2031206787 instance=ExtResource("3_8gbba")]
+position = Vector2(64, 582)
+
+[node name="Vines" type="Node2D" parent="." unique_id=699856259]
+
+[node name="VineSpawner1" parent="Vines" unique_id=1133883369 instance=ExtResource("1_jjgbg")]
+position = Vector2(-743, -47)
+
+[node name="VineSpawner2" parent="Vines" unique_id=981245311 instance=ExtResource("1_jjgbg")]
+position = Vector2(736, -777)
+
+[node name="VineSpawner3" parent="Vines" unique_id=1518471666 instance=ExtResource("1_jjgbg")]
+position = Vector2(-753, -1613)
+
+[node name="VineSpawner4" parent="Vines" unique_id=739733218 instance=ExtResource("1_jjgbg")]
+position = Vector2(740, -2504)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=424435808]
+position_smoothing_enabled = true
+script = ExtResource("4_jjvhh")

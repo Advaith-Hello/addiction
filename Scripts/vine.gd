@@ -11,12 +11,11 @@ var direction
 
 
 func _ready() -> void:
-	if direction:
-		right.hide()
-	else:
-		left.hide()
+	print(direction)
+	if direction: right.hide()
+	else: left.hide()
 
 
-func _process(delta: float) -> void:
-	var diff = MOVEMENT_LOCATION - global_position.x
-	global_position.x += diff * delta * SCALE
+func _physics_process(delta: float) -> void:
+	global_position.x = lerpf(global_position.x, 
+		MOVEMENT_LOCATION, SCALE * delta)
